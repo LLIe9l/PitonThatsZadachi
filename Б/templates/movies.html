@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Фильмы</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+    <div class="container py-4">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h1 class="h2">Добавленные фильмы</h1>
+            <a href="/add-movie" class="btn btn-primary">+ Добавить фильм</a>
+        </div>
+
+        {% if movies %}
+            <div class="row g-4">
+                {% for movie in movies %}
+                <div class="col-md-6">
+                    <div class="card shadow-sm">
+                        <div class="row g-0">
+                            <div class="col-md-4 text-center p-3">
+                                {% if movie.cover_url %}
+                                <img src="{{ movie.cover_url }}" alt="{{ movie.name }}" class="img-fluid rounded">
+                                {% else %}
+                                <div class="bg-secondary text-white rounded p-4">
+                                    Нет обложки
+                                </div>
+                                {% endif %}
+                            </div>
+                            <div class="col-md-8">
+                                <div class="card-body">
+                                    <h5 class="card-title">{{ movie.name }}</h5>
+                                    <p><strong>Режиссер:</strong> {{ movie.director }}</p>
+                                    <p><strong>Бюджет:</strong> ${{ movie.cost }}</p>
+                                    <p><strong>Оскар:</strong> 
+                                        {% if movie.is_oscar_winner %}Да{% else %}Нет{% endif %}
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="card text-center py-5">
+                <div class="card-body">
+                    <h3 class="card-title text-muted">Фильмов пока нет</h3>
+                    <a href="/add-movie" class="btn btn-primary">Добавить первый фильм</a>
+                </div>
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>

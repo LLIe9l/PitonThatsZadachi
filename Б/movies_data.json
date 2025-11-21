@@ -1,0 +1,20 @@
+[
+  {
+    "id": 1,
+    "name": "Чего на самом деле хотел Гатс",
+    "director": "Эмеральд Веапон",
+    "cost": 1,
+    "is_oscar_winner": true,
+    "description_file": "desc_1.txt",
+    "cover_file": "cover_1.jpg"
+  },
+  {
+    "id": 2,
+    "name": "1",
+    "director": "11",
+    "cost": 1,
+    "is_oscar_winner": true,
+    "description_file": "desc_2.txt",
+    "cover_file": "cover_2."
+  }
+]

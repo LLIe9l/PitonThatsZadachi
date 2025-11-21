@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Добавить фильм</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+    <div class="container py-4">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="card shadow">
+                    <div class="card-header bg-primary text-white">
+                        <h1 class="h4 mb-0">Добавить новый фильм</h1>
+                    </div>
+                    <div class="card-body">
+                        <form action="/add-movie" method="post" enctype="multipart/form-data">
+                            <div class="mb-3">
+                                <label class="form-label">Название фильма:</label>
+                                <input type="text" class="form-control" name="name" required>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label class="form-label">Режиссер:</label>
+                                <input type="text" class="form-control" name="director" required>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label class="form-label">Бюджет ($):</label>
+                                <input type="number" class="form-control" name="cost" required>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" name="is_oscar_winner">
+                                    <label class="form-check-label">Лауреат премии Оскар</label>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label class="form-label">Файл с описанием:</label>
+                                <input type="file" class="form-control" name="description_file">
+                            </div>
+                            
+                            <div class="mb-4">
+                                <label class="form-label">Обложка фильма:</label>
+                                <input type="file" class="form-control" name="cover_file" accept="image/*">
+                            </div>
+                            
+                            <button type="submit" class="btn btn-primary w-100">Добавить фильм</button>
+                        </form>
+                        
+                        <div class="text-center mt-3">
+                            <a href="/movies" class="btn btn-outline-secondary">Просмотреть фильмы</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

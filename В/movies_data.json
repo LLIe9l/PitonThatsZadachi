@@ -1,0 +1,11 @@
+[
+  {
+    "id": 1,
+    "name": "1",
+    "director": "2",
+    "cost": 3,
+    "is_oscar_winner": true,
+    "description_file": "desc_1.txt",
+    "cover_file": "cover_1.jpg"
+  }
+]
